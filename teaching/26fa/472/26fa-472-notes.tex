@@ -2545,6 +2545,106 @@ Therefore, $\alpha * \bar\alpha \simeq e_{x_0}$. A similar argument, using the f
 	This is proved in \cref{identity,inverse,associativity}. 
 \end{proof}
 
+\section{The Fundamental Group}
+
+\begin{definition}
+	Let $X$ be a topological space with $x_0 \in X$. A \textit{loop based at $x_0$} is a path $\gamma \colon [0,1] \to X$ that starts and ends at $x_0$ ($\gamma(0) = x_0$ and $\gamma(1) = x_0$).
+\end{definition}
+
+\begin{definition}
+	Let $X$ be a topological space with $x_0 \in X$. The \textit{fundamental group of $X$ relative to the base point $x_0$} is the set $\pi_1(X,x_0)$ of homotopy classes of loops based at $x_0$. This is a group by \cref{groupoid properties of path product}. 
+\end{definition}
+
+\begin{example}
+	Let $X = \R^n$ and $x_0 = \vec 0$. Then $\pi_1(\R^n, \vec 0)$ is the trivial group; any loop $\gamma$ in $\R^n$ based at $\vec 0$ is path-homotopic to the constant loop $e_{\vec 0}$ via the homotopy 
+	\[
+		H(s,t) = (1-t)\gamma(s) + t e_{\vec 0}(s).  
+	\]
+\end{example}
+
+\begin{example}
+	More generally, if $X$ is any convex subspace of $\R^n$, then $\pi_1(X,x_0)$ is the trivial group for any base point $x_0 \in X$. 
+\end{example}
+
+How much does the fundamental group depend on the base point? The answer is that if two different choices of basepoint can be joined by a path, then the fundamental groups are isomorphic. 
+
+\begin{proposition}
+	Let $X$ be a space and let $x_0, x_1 \in X$. If there exists a path $\alpha$ in $X$ from $x_0$ to $x_1$, then 
+	\[
+		\pi_1(X,x_0) \cong \pi_1(X,x_1). 
+	\]
+\end{proposition}
+
+\begin{proof}
+	Consider the map $\hat \alpha \colon \pi_1(X,x_0) \to \pi_1(X,x_1)$ defined by 
+	\[
+		\hat \alpha ([\gamma]) = [\bar \alpha] * [\gamma] * [\alpha]. 	
+	\]
+	We will show that $\hat \alpha$ is a group isomorphism. To do so, we must show that it is a homomorphism and that it has an inverse homomorphism. 
+	
+	To show that $\hat \alpha$ is a homomorphism, we check that it sends the unit to the unit:
+	\[
+		\hat \alpha([e_{x_0}]) = [\bar \alpha] * [e_{x_0}] * [\alpha] = [\bar \alpha] * [\alpha] = e_{x_1}. 
+	\]
+	And check that it sends products to products: 
+	\begin{align*}
+		\hat \alpha([\beta] * [\gamma]) &= [\bar \alpha] * [\beta] * [\alpha] * [\bar \alpha] * [\gamma] * [\alpha] \\
+		&= [\bar \alpha] * [\beta] * [e_{x_0}] * [\gamma] * [\alpha] \\
+		&= [\bar \alpha] * [\beta] * [\gamma] * [\alpha] \\
+		&= \hat \alpha([\beta * \gamma]). 
+	\end{align*}
+	So $\hat \alpha$ is a homomorphism. 
+	
+	We next check that $\hat \alpha$ has an inverse homomorphism. To make things easier to read, let $\zeta = \bar \alpha$. Then we claim that $\hat \zeta$ is the inverse homomorphism to $\hat \alpha$. We can check this: 
+	\[
+		\hat \zeta([\gamma]) = [\bar \zeta] * [\gamma] * [\zeta] = [\alpha] * [\gamma] * [\bar \alpha]
+	\]
+	\begin{align*}
+		\hat \zeta \big( \hat \alpha (\gamma) \big) &= \hat \zeta \big( [\bar \alpha] * [\gamma] * [\alpha] \big) \\
+		&= [\alpha] * \left([\bar \alpha] * [\gamma] * [\alpha] \right) * [\bar \alpha] \\
+		&= [\alpha] * [\bar \alpha] * [\gamma] * [\alpha] * [\bar \alpha] \\
+		&= [e_{x_0}] * [\gamma] * [e_{x_0}] \\
+		&= [\gamma]. 
+	\end{align*}
+	This shows that $\hat \zeta$ is a left inverse to $\hat \alpha$. A similar calculation shows that $\hat \zeta$ is also a right inverse. Therefore, $\hat \alpha$ is an isomorphism. 
+\end{proof}
+
+\begin{corollary}
+	If $X$ is path connected, then $\pi_1(X,x_0) \cong \pi_1(X,x_1)$ for any pair of points $x_0, x_1 \in X$. 
+\end{corollary}
+
+\subsection{Simply Connected Spaces}
+
+We say that a space is simply connected if every loop in that space is path-homotopic to a point. This is typically expressed in terms of the fundamental group of the space. 
+
+\begin{definition}
+	A path-connected space $X$ is \textit{simply connected} if $\pi_1(X,x_0)$ is the trivial group for some $x_0 \in X$ (and hence all $x_0 \in X$). 
+\end{definition}
+
+\begin{example}
+	The spaces $\R^n$ are simply connected for all $n$, as are convex subsets of $\R^n$. 
+\end{example}
+
+\begin{proposition}
+	If $X$ is simply connected, then any two loops $\alpha$ and $\beta$ with the same start point $x_0$ and end point $x_1$ are path-homotopic. 
+\end{proposition}
+
+\begin{proof}
+	Consider $\alpha * \bar \beta$. This is a loop with base point $x_0$, so $[\alpha * \bar \beta] \in \pi_1(X,x_0)$. But $\pi_1(X,x_0)$ is trivial, so $[\alpha * \bar \beta] = [e_{x_0}]$. Then 
+	\[
+		[\alpha] = [\alpha] * [e_{x_0}] = [\alpha] * [\bar \beta] * [\beta] = [e_{x_0}] * [\beta] = [\beta]. 
+	\]
+	Therefore, $\alpha$ and $\beta$ are in the same path-homotopy class of morphisms. Hence, $\alpha \simeq \beta$. 
+\end{proof}
+
+%\subsection{Functoriality} 
+%
+%When we studied categories, we made the point that 
+%
+%\begin{definition}
+%	Let $\cat C$ be a category. 
+%\end{definition}
+
 
 \nocite{*}
 \bibliographystyle{alpha}
