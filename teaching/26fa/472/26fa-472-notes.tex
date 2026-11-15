@@ -2613,7 +2613,7 @@ How much does the fundamental group depend on the base point? The answer is that
 	If $X$ is path connected, then $\pi_1(X,x_0) \cong \pi_1(X,x_1)$ for any pair of points $x_0, x_1 \in X$. 
 \end{corollary}
 
-\subsection{Simply Connected Spaces}
+\section{Simply Connected Spaces}
 
 We say that a space is simply connected if every loop in that space is path-homotopic to a point. This is typically expressed in terms of the fundamental group of the space. 
 
@@ -2625,7 +2625,23 @@ We say that a space is simply connected if every loop in that space is path-homo
 	The spaces $\R^n$ are simply connected for all $n$, as are convex subsets of $\R^n$. 
 \end{example}
 
+\begin{example}
+	$S^2$ is simply connected. To see this, let $\gamma \colon [0,1] \to S^2$ be any loop based at $x_0$. If $\gamma$ is not surjective, there is some point $x \in S^2$ such that $\gamma(t) \neq x$ for all $t \in [0,1]$. Then $S^2 \setminus \{x\}$ is homeomorphic to $\R^2$ by stereographic projection, which is simply connected. So $\gamma$ is path-homotopic to a constant path in the subspace $S^2 \setminus\{x\}$, and therefore $\gamma$ is path-homotopic to a constant path in $S^2$. 
+	
+	If $\gamma$ is surjective\footnotemark\footnotetext{This is what we call a \link{space-filling curve}{https://en.wikipedia.org/wiki/Space-filling_curve}.}, then we have to work harder. If we can prove that $\gamma \simeq \delta$, and $\delta$ is not surjective, then we can go back to the first paragraph to finish the proof. 
+
+	This is something that relies on a lot of analysis, and we won't prove it rigorously. But the idea is this: we can subdivide the unit interval into pieces such that the image of $\gamma$ on each piece is contained in a geodesically convex region of $S^2$ that is smaller than a whole hemisphere. Within each of these regions, $\gamma$ is homotopic to an arc segment on the surface of the sphere. Since $S^2$ is compact, it can be covered by finitely many such regions, so $\gamma$ is homotopic to a finite product of arc segments. This is certainly not surjective. 	
+%	To that end, choose a partition of the unit interval 
+%	\[
+%		0 = t_0 < t_1 < \ldots < t_n = 1 
+%	\]
+%	so that for each $t \in [t_i,t_{i+1}]$, the angular distance between $\gamma(t)$ and $\gamma(t_i)$ is at strictly less than $\pi/8$. (The choice $\pi/8$ isn't important; it's just important that it's less than $\pi/2$.)  We can choose such a partition because $\gamma \colon [0,1] \to S^2$ is continuous and $[0,1]$ is compact, so $\gamma$ has a property called \textit{uniform continuity} that is independent of the point in the domain. 
+\end{example}
+
+The previous example also works for $S^n$ for any $n \geq 2$. The case $n = 1$ fails because many loops in $S^1$ are surjective maps $[0,1] \to S^1$, and rewriting them as finite unions of arcs doesn't fix the problem. This is an issue of dimension; there's no room to slide loops around in $S^1$ to guarantee that they aren't surjective. 
+
 \begin{proposition}
+\label{simply connected path homotopy}
 	If $X$ is simply connected, then any two loops $\alpha$ and $\beta$ with the same start point $x_0$ and end point $x_1$ are path-homotopic. 
 \end{proposition}
 
@@ -2636,6 +2652,206 @@ We say that a space is simply connected if every loop in that space is path-homo
 	\]
 	Therefore, $\alpha$ and $\beta$ are in the same path-homotopy class of morphisms. Hence, $\alpha \simeq \beta$. 
 \end{proof}
+
+
+
+%\begin{theorem}
+%	Let $X$ be a space. Let $U, V \subseteq X$ be open subsets such that $X = U \cup V$ and $U \cap V$ is path-connected. If $U$ and $V$ are simply connected, then $X$ is simply connected. 
+%\end{theorem}
+%
+%\begin{proof}
+%	We will show that any loop in $X$ is homotopic to a product of loops, each of which is either contained in $U$ or $V$. Then 
+%\end{proof}
+%
+%\begin{corollary}
+%	$S^n$ is simply connected for all $n \geq 2$. 
+%\end{corollary}	
+%
+%\begin{proof}
+%	Let $x$ be the north pole of $S^n$ and let $y$ be the south pole of $S^n$. Set $U = S^n \setminus\{x\}$ and $V = S^n \setminus\{y\}$. Then both $U$ and $V$ are homeomorphic to $\R^n$ via stereographic projection, and therefore simply connected. Moreover, $U \cap V$ is path-connected because it is the whole sphere minus the north and south poles (if $n = 1$, it's has two separate disjoint arcs, and it's not even connected, let alone path-connected).  Then the theorem applies. 
+%\end{proof}
+
+\section{The Fundamental Group of a Circle}
+
+So far, we've only discussed examples of simply connected spaces, but we haven't given examples of spaces whose fundamental groups are nontrivial. We will start with the simplest example here, and show that $\pi_1(S^1) \cong \Z$. 
+
+We'll think about $S^1$ as the unit circle in the plane, and pick $(1,0)$ as the basepoint. Let's first define a family of loops in $S^1$. Let $\omega_n \colon [0,1] \to S^1$ be the loop 
+\[
+	\omega_n(s) = \big(\!\cos(2\pi n s), \sin(2 \pi n s)\big). 
+\]
+The theorem that we'll prove is the following. 
+
+\begin{theorem}
+\label{fundamental group of circle}
+	The function $f \colon \Z \to \pi_1(S^1)$ given by $f(n) = [\omega_n]$ is a group isomorphism. 
+\end{theorem}
+
+To prove this theorem, we will need a few lemmas. 
+
+\begin{lemma}
+	The function $f \colon \Z \to \pi_1(S^1)$ given by $f(n) = [\omega_n]$ is a group homomorphism. 
+\end{lemma}
+
+\begin{proof}
+	To prove that $f$ is a homomorphism, we must check two things. First, we must check that $f$ sends the identity element of the group $\Z$ to the identity element of the group $\pi_1(S^1)$. Second, we must check that $f$ respects the group operations by checking that $f(a + b) = f(a) * f(b)$. 
+	
+	For the first, we observe that $f(0) = [\omega_0]$, and that 
+	\[
+		\omega_0(s) = \big(\!\cos(2 \pi 0 s), \sin(2 \pi 0 s) \big) = (1,0), 
+	\] 
+	so $\omega_0 = e_0$. Therefore, $f(0) = [e_0]$. 
+	
+	For the second, we have $f(a) * f(b) = [\omega_a] * [\omega_b] = [\omega_a * \omega_b]$, and 
+	\[
+		(\omega_a * \omega_b)(s) = 
+		\begin{cases}
+			\omega_a(2s) & s \leq \frac 1 2\\
+			\omega_b(2s-1) & s \geq \frac 1 2.
+		\end{cases}
+	\]
+	That is, between time $0$ and $\frac{1}{2}$, $\omega_a$ goes around the circle $a$ times at constant speed, and between time $\frac 1 2$ and time $1$, it goes around the circle another $b$ times at constant speed. In total, it goes around the circle $a + b$ times at constant speed, so it is equal to $\omega_{a+b}$. Therefore, 
+	\[
+		f(a) * f(b) = [\omega_a] * [\omega_b] = [\omega_{a+b}] = f(a+b), 
+	\]
+	so $f$ is a group homomorphism. 
+\end{proof}
+
+To finish the proof of the theorem, we must prove that $f$ is surjective and injective. To do so, we need a few lemmas. Let $p \colon \R \to S^1$ be the projection map given by 
+\[
+	p(a) = \big(\!\cos(2 \pi a), \sin(2\pi a) \big). 
+\]
+
+\begin{lemma}[Path Lifting Lemma]
+\label{path lifting lemma}
+	For each path $\alpha \colon [0,1] \to S^1$ starting at $x_0 \in S^1$, and for each $\widetilde x_0 \in p^{-1}(x_0)$,  there is a unique path $\widetilde\alpha \colon [0,1] \to \R$ starting at $\widetilde x_0$ such that $p \circ \widetilde \alpha = \alpha$. 
+\end{lemma}
+
+\begin{example}
+	Consider the path $\omega_n$ which begins at $x_0 = (1,0) \in S^1$. If we choose $\widetilde x_0 = 0 \in \R$, then $\widetilde\omega_n \colon [0,1] \to \R$ is the path 
+	\[
+		\widetilde\omega_n(s) = ns. 
+	\]
+\end{example}
+
+\begin{lemma}[Homotopy Lifting Lemma]
+	Let $\alpha, \beta \colon [0,1] \to S^1$ be two paths starting at $x_0$, and let $\widetilde x_0 \in p^{-1}(x_0)$. Let $\widetilde \alpha$ and $\widetilde \beta$ be the lifts of these paths given by \cref{path lifting lemma}. Then if $\alpha \simeq \beta$, then $\widetilde \alpha \simeq \widetilde \beta$. 
+\end{lemma}
+
+These two lemmas will be proved in the next section. We will use them now to prove the theorem. 
+
+\begin{proof}[Proof of \cref{fundamental group of circle}]
+	We must prove that $f \colon \Z \to \pi_1(S^1)$ given by $f(n) = [\omega_n]$ is injective and surjective. 
+	
+	To show that this homomorphism is surjective, let $\alpha \colon [0,1] \to S^1$ be any loop in $S^1$ based at $(1,0)$. Then by the path-lifting lemma, there is a unique path $\widetilde \alpha \colon [0,1] \to \R$ such that $\widetilde \alpha(0) = 0$, and $p \circ \widetilde \alpha = \alpha$. Since $p (\widetilde \alpha(1)) = \alpha(1) = (1,0)$, we must have that $\widetilde\alpha(1)$ is an integer; call it $n$. Then $\widetilde\alpha$ is a path in $\R$ from $0$ to $n$. Another such path is $\widetilde\omega_n$, and these are path-homotopic by 
+	\[
+		H(s,t) = (1-t)\widetilde\alpha(s) + t \widetilde\omega_n(s). 
+	\]
+	Therefore, $p \circ H$ is a homotopy between $p \circ \widetilde \alpha = \alpha$ and $p \circ \widetilde \omega_n = \omega_n$. Hence, $[\alpha] = [\omega_n]$ for some $n \in \Z$. So $f$ is surjective. 
+	
+	
+	To show that this homomorphism is injective, suppose that $f(n) = f(m)$, so that $[\omega_n] = [\omega_m]$ Another way to say this is that $\omega_n \simeq \omega_m$. We will use the homotopy lifting lemma with $\alpha = \omega_n$, $\beta = \omega_m$, $x_0 = (1,0)$, and $\widetilde{x}_0 = 0$. Since $\omega_n \simeq \omega_m$, we learn that $\widetilde \omega_n \simeq \widetilde \omega_m$. In particular, both $\widetilde\omega_n$ and $\widetilde\omega_m$ are paths in $\R$ with the same start point (namely $0$) and end point. Recall that the end point of $\widetilde\omega_n$ is $n$ and the end point of $\widetilde\omega_m$ is $m$, and since they are the same we must have $n = m$. Hence, $f$ is injective. 
+\end{proof}
+
+\subsection{Covering Spaces}
+
+The key idea in computing the fundamental group of the circle was to use the projection from $\R$ to $S^1$, and then use the path-lifting lemma and the homotopy lifting lemma. In fact, these lemmas hold more generally than just in that case. 
+
+\begin{definition}
+	Let $X$ be a topological space. A \textit{covering space} of $X$ is a topological space $\widetilde X$ with a \textit{covering map} $p \colon \widetilde X \to X$ such that for each $x \in X$, there is an open neighborhood $U \ni x$ such that $p^{-1}(U) \cong \bigsqcup_{i \in I} V_i$ and $V_i$ is homeomorphic to $U$ via $p$.
+\end{definition}
+
+\begin{example}
+	The map $p \colon \R \to S^1$ given by $p(a) = (\cos(2 \pi a), \sin(2 \pi a))$ is a covering map. 
+\end{example}
+
+\begin{example}
+	Recall that $\RP^2$ is the quotient of $S^2$ given by identifying $x \sim -x$ for all $x \in S^2$. In fact, the quotient $S^2 \to \RP^2$ is a covering map. 
+\end{example}
+
+It is for covering spaces that we have the path-lifting and homotopy lifting lemmas. 
+
+\begin{lemma}[Path-Lifting Lemma]
+\label{path lifting 2}
+	Let $p \colon \widetilde X \to X$ be a covering map. For each path $\alpha \colon [0,1] \to X$ starting at $x_0$ and for each $\tilde x_0 \in p^{-1}(x_0)$, there is a unique path $\tilde \alpha \colon [0,1] \to \R$ starting at $\tilde x_0$ such that $p \circ \tilde \alpha = \alpha$. 
+\end{lemma}
+
+\begin{lemma}[Homotopy Lifting Lemma]
+	Let $p \colon \widetilde X \to X$ be a covering map and let $\alpha, \beta \colon [0,1] \to X$ be two paths starting at $x_0$. Let $\tilde x_0 \in p^{-1}(x_0)$. Let $\tilde \alpha$ and $\tilde \beta$ be the lifts of these paths given by \cref{path lifting 2}. If $\alpha \simeq \beta$, then $\tilde \alpha \simeq \tilde \beta$. 
+\end{lemma}
+
+We can use these ideas to compute the fundamental group of $\RP^2$. Recall that $\RP^2$ is homeomorphic to the quotient of $S^2$ by the equivalence relation $\vec x \sim - \vec x$. The quotient map $q \colon S^2 \to \RP^2$ is a covering map. In fact, it's what is called a 2-fold cover, since the preimage of any point in $\RP^2$ is exactly two antipodal points in $S^2$. We write $[\vec x] \in \RP^2$ for the point $q(\vec x) = q(-\vec x)$, where $\vec x$ is a unit vector in $\R^3$ defining a point on $S^2$. Then $q^{-1}([\vec x]) = \{\vec x, - \vec x\}$. 
+
+Pick a basepoint $[\vec x_0] \in \RP^2$. Then define the path $\tilde \gamma \colon [0,1] \to S^2$ to be any path that starts at $\vec x_0$ and ends at $-\vec x_0$. Let $\gamma = q \circ \tilde \gamma$ be the loop in $\RP^2$ given by projecting $\tilde \gamma$. Define a function $f \colon \Z/2 \to \pi_1(\RP^2,[\vec x_0])$ by 
+\begin{align*}
+	f(0) &= [e_{[\vec x_0]}] \\
+	f(1) &= [\gamma]. 
+\end{align*}
+
+\begin{theorem}
+	$f \colon \Z/2 \to \pi_1(\RP^2, [\vec x_0])$ given as above is a group isomorphism. 
+\end{theorem}
+
+\begin{proof}
+	To prove that this is a group isomorphism, we must prove that it is a group homomorphism, injective, and surjective. 
+	
+	To see that this is a group homomorphism, we must check that $f(x+y) = f(x) * f(y)$. Since there are only two possible values for $x$ and two possible values for $y$, we can just check all cases directly. 
+	\begin{align*}
+		f(0) * f(0) = [e_{[\vec x_0]}] * [e_{[\vec x_0]}] &= [e_{[\vec x_0]}] = f(0) = f(0 + 0) \\
+		f(0) * f(1) = [e_{[\vec x_0]}] * [\gamma] &= [\gamma] = f(1) = f(0 + 1)\\
+		f(1) * f(0) = [\gamma] * [e_{[\vec x_0]}] &= [\gamma] = f(1) = f(1 + 0)\\
+	\end{align*}
+	The tricky one is $f(1) * f(1) = [\gamma] * [\gamma]$. We want to show that this is $f(1 + 1) = f(0) = [e_{[\vec x_0]}]$. To do so, consider the lift $\tilde{\gamma * \gamma}$ of $\gamma * \gamma$ from $\RP^2$ to $S^2$. The path lifting lemma says that such a lift starting at $\vec x_0$ is unique; but also, $\tilde \gamma * (- \tilde \gamma)$ is such a lift, where $- \tilde \gamma$ is the path $s \mapsto - \tilde \gamma(s)$. Therefore, $\tilde{\gamma * \gamma}$ is a loop in $S^2$ from $\vec x_0$ to $\vec x_0$. Since $S^2$ is simply connected, $\tilde{\gamma * \gamma} \simeq e_{\vec x_0}$. Then applying the projection $q$ shows that $\gamma * \gamma \simeq e_{[\vec x_0]}$, as desired. 
+	
+	To show that this is injective, we must make sure that if $x \neq y$, then $f(x) \neq f(y)$. There is only one case to check here: $f(0) \neq f(1)$. For this, we use contradiction and the homotopy lifting lemma. If $f(0) = f(1)$, then $[e_{[\vec x_0]}] = [\gamma]$, or $e_{[\vec x_0]} \simeq \gamma$. The homotopy lifting lemma then tells us that $e_{\vec x_0} \simeq \tilde \gamma$, which is nonsense because $\gamma$ isn't even a loop, it's just a path. So $f$ is injective. 
+	
+	To show that $f$ is surjective, we must show that for any $[\delta] \in \pi_1(\RP^2, [\vec x_0])$, either $[\delta] = f(0)$ or $[\delta] = f(1)$. Using the path-lifting lemma, let $\tilde \delta \colon [0,1] \to S^2$ be the lift of $\delta$ to a path in $\S^2$ starting at $\vec x_0$. Since $\delta$ is a loop, it also ends at $[\vec x_0]$, so $\tilde \delta$ either ends at $\vec x_0$ or $- \vec x_0$. If $\tilde \delta$ ends at $x_0$, then \cref{simply connected path homotopy} shows that $\tilde \delta$ is homotopic to $e_{\vec x_0}$, so $\delta \simeq e_{[\vec x_0]}$ and $[\delta] = f(0)$. If $\tilde \delta$ ends at $- \vec x_0$, then \cref{simply connected path homotopy} shows that it is homotopic to $\tilde \gamma$, so $\delta \simeq \gamma$ and $[\delta] = f(1)$. Hence, $f$ is surjective. 
+\end{proof}
+
+
+%\section{Functoriality} 
+%
+%When we talked about
+%
+%\begin{definition}
+%
+%\end{definition}
+
+%Let $p \colon S^2 \to \RP^2$ be the covering map. Pick some basepoint $x_0 \in \RP^2$. Note that $p^{-1}(x_0) = \{x_0, -x_0\}$. Then define $f \colon \pi_1(\RP^2, x_0) \to \Z/2$ by 
+%\[
+%	f([\gamma]) = 
+%	\begin{cases}
+%		0 & \tilde\gamma(1) = x_0 \\
+%		1 & \tilde\gamma(1) = -x_0.
+%	\end{cases}
+%\]
+%
+%\begin{theorem}
+%	The function $f \colon \pi_1(\RP^2, x_0) \to \Z/2$ given above is a group isomorphism. 
+%\end{theorem}
+%
+%\begin{proof}
+%	We first check that this is a homomorphism. Let $\gamma, \delta \colon [0,1] \to \RP^2$ be loops starting at $x_0$. 
+%	
+%	To see that this is surjective, we must produce loops $\gamma$ and $\delta$ in $\RP^2$ such that $f([\gamma]) = 0$ and such that $f([\delta]) = 1$, then all of $\Z/2$ will be in the image of $f$. We can produce $\gamma$ by first building a loop based at $x_0$ in $S^2$, and then projecting onto $\RP^2$. Likewise, we can produce $\delta$ by first building a path from $x_0$ to $-x_0$ in $S^2$, and then projecting via $p$ onto $\RP^2$. This guarantees that $f([\delta]) = 1$. 
+%	
+%	To see that this is injective, suppose that $f([\gamma]) = f([\delta])$. Then $\tilde \gamma(1) = \tilde \delta(1)$, so $\tilde \gamma$ and $\tilde \delta$ are both paths in $S^2$ that start and end at the same point. Since $S^2$ is simply connected, then \cref{simply connected path homotopy} shows that $\tilde \gamma$ and $\tilde \delta$ are path-homotopic, via a homotopy $H$ say. Then $p \circ H$ is a path-homotopy between $\gamma$ and $\delta$, so $[\gamma] = [\delta]$. 
+%\end{proof}
+%
+
+
+%
+%We identify the circle $S^1$ with the unit circle in the complex plane $\C$, and let $p \colon \R \to S^1$ be the function $p(a) = e^{2 \pi i a}$. Any integer $n$ gives $p(n) = e^{2 \pi i n} = 1$, and we choose this as the basepoint of $S^1$. Geometrically, this map $p$ is the projection from a helix onto the circle. 
+%
+%Given an integer $n$, define a path $\widetilde\omega_n \colon [0,1] \to \R$ by $\widetilde\omega_n(s) = ns$. This is a path in $\R$ from $0$ to $n$. Then applying the projection $p$, we have 
+%\[
+%	\omega_n := p \circ \widetilde\omega_n(s) \colon [0,1] \to S^1
+%\]
+%is a path from $1 \in S^1$ to $1 \in S^1$. The definition of $\omega_n$ is 
+%\[
+%	\omega_n(s) = e^{2 \pi i n s},
+%\]
+%and it winds around the circle $n$ times, in the counterclockwise direction if $n$ is positive, or the clockwise direction if $n$ is negative. 
+
 
 %\subsection{Functoriality} 
 %
