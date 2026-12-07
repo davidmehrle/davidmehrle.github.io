@@ -2896,6 +2896,73 @@ The boundary of this space is $S^1$.
 	Since $g$ is continuous and the identity when restricted to $S^1$, we can then compose this homotopy with $g$ to get a new homotopy $G(s,t) = g(H(s,t))$ between $\gamma$ and $e_{\vec x_0}$ inside $S^1$. To emphasize the point: we have constructed a homotopy between \textit{any} loop $\gamma$ in $S^1$ and a constant loop at $x_0$, and therefore shown that $\pi_1(S^1)$ is trivial. But this is a contradiction of the fact that $\pi_1(S^1) \cong \Z$, so our assumption that $f$ has no fixed point must be false. 
 \end{proof}
 
+\subsection{Borsuk--Ulam Theorem}
+
+\begin{theorem}[Borsuk--Ulam]
+	For any continuous function $f \colon S^2 \to \R^2$, there exists a unit vector $\vec x \in S^2$ such that $f(\vec x) = f(\vec -x)$. 
+\end{theorem}
+
+\begin{proof}
+	Assume for the sake of contradiction that there is no $\vec x \in S^2$ such that $f(\vec x) = f(-\vec x)$, for some function $f \colon S^2 \to \R^2$. Then define $g \colon S^2 \to S^1$ by 
+	\[
+		g(\vec x) = \frac{f(\vec x) - f(-\vec x)}{|f(\vec x) - f(-\vec x)|}. 
+	\]
+	This is well-defined because the denominator can never be zero, by our assumption on $f$. 
+	
+	Next, define an equatorial loop $\eta \colon [0,1] \to S^2$ by
+	\[
+		\eta(s) = \big( \cos(2 \pi s), \sin(2 \pi s), 0 \big). 
+	\]
+	Combining $\eta$ and $g$ gives us a loop in $S^1$ via $g \circ \eta \colon [0,1] \to S^1$. 
+	
+	Note that $\eta$ is nullhomotopic (homotopic to a constant path) in $S^2$. Therefore, $g \circ \eta$ is nullhomotopic in $S^1$, by composing the nullhomotopy of $\eta$ with $g$. We will use this to derive our contradiction. 
+	
+	\medskip
+	
+	First, note that for $s \in [0,\frac{1}{2}]$, $\eta(s + \frac 1 2) = - \eta$, because it is a loop around the equator and 
+	\[
+		\eta(s + \frac 1 2) = \big( \cos(2 \pi s + \pi), \sin(2 \pi s + \pi), 0 \big) = \big(- \cos(2 \pi s), - \sin(2 \pi s),0\big) = - \eta(s). 
+	\]
+	Also, note that $g(-\vec x) = - g(\vec x)$. Therefore, 
+	\[
+		(g \circ \eta)(s+\tfrac 1 2) = g(\eta(s + \tfrac{1}{2})) = g(-\eta(s)) = - g(\eta(s)). 
+	\]
+	Let $h = g \circ \eta \colon [0,1] \to S^1$. We have just proved that $h(s + \frac 1 2) = - h(s)$. Using the path lifting lemma, there is a unique $\tilde h \colon [0,1] \to \R$ such that $p \circ \tilde h = h$ and $\tilde h(0) = 0$. Since $h(s + \frac 1 2) = -h(s)$ is halfway around the circle from $h(s)$, we must have that 
+	\[
+		\tilde h(s + \tfrac 1 2) = \tilde h(s) + \tfrac{q}{2}
+	\]
+	for some odd integer $q$ (points halfway around the circle from each other differ by half a turn, or 1.5 turns, or 2.5 turns, etc in the helix before projection $p \colon \R \to S^1$). Repeatedly applying this equation, we see that 
+	\begin{align*}
+		\tilde h(1) &= \tilde h(\tfrac{1}{2} + \tfrac{1}{2}) \\
+			&= \tilde h(\tfrac{1}{2}) + \tfrac{q}{2} \\
+			&= \tilde h(0 + \tfrac{1}{2}) + \tfrac{q}{2} \\
+			&= \tilde h(0) + \tfrac{q}{2} + \tfrac{q}{2} \\
+			&= \tilde h(0) + q. 
+	\end{align*}
+	Therefore, $h \colon [0,1] \to S^1$ winds around the circle $q$ times, so $h \simeq \omega_{q}$. Since $q$ is odd, we must have that $q \neq 0$, so $\omega_q \not \simeq \omega_0$. 
+	
+	But above, we showed that $\eta$ is nullhomotopic, so $h = g \circ \eta$ is nullhomotopic as well. This is a contradiction. 
+\end{proof}
+
+\begin{corollary}
+	Suppose that $S^2 = A \cup B \cup C$, with $A,B,C$ closed sets. Then at least one of these sets must contain a pair of antipodal points $\{\vec x, - \vec x\}$. 
+\end{corollary}
+
+\begin{proof}
+	Let $d_A \colon S^2 \to \R$ measure the distance to $A$: 
+	\[
+		d_A(\vec x) = \inf_{\vec y \in A} |\vec x - \vec y|. 
+	\]
+	Similarly, $d_B \colon S^2 \to \R$ and $d_C \colon S^2 \to \R$ measure the distances to $B$ and $C$. Note that if $d_A(\vec x) = 0$, then $\vec x \in A$ since $A$ is closed. Then we define $f \colon S^2 \to \R^2$ by 
+	\[
+		f(\vec x) = \big( d_A(\vec x), d_B(\vec x) \big). 
+	\]
+	The Borsuk--Ulam theorem then says that there exists some $\vec z$ such that $f(\vec z) = - f(\vec z)$. Therefore, $d_A(\vec z) = d_A(\vec -z)$ and $d_B(\vec z) = d_B(-\vec z)$. If either of these two values is zero, then $\vec z$ and $-\vec z$ are in $A$ or $B$. Otherwise, if $d_A(\vec z) > 0$ and $d_B(\vec z) > 0$, then $\vec z \in C$ and $- \vec z \in C$. 
+\end{proof}
+
+
+
+
 \section{Functoriality} 
 
 When we originally discussed categories, we made a big deal of the fact that it's important to think about not only the objects, but also the morphisms between them. So what's a morphism between categories? These are called \textit{functors}. 
@@ -3029,6 +3096,15 @@ Another way to say this theorem is to say that $\pi_1$ preserves products. Indee
 \begin{example}
 	A torus $T$ is homeomorphic to $S^1 \times S^1$. Therefore, $\pi_1(T) \cong \pi_1(S^1) \times \pi_1(S^1) \cong \Z \times \Z$. 
 \end{example}
+
+
+\begin{theorem}
+	$\R^2$ is not homeomorphic to $\R^n$ for $n \neq 2$. 
+\end{theorem}
+
+\begin{proof}
+	We use the lemma from the homework that if $X \cong Y$, then $X \setminus\{x\} \cong Y \setminus\{f(x)\}$. 
+	We did the case $n = 1$ on the homework. $\R \setminus\{x\}$ is not connected, but $\R^2 \setminus\{\vec x\}$ is. For $n > 2$, $\R^2 \setminus \{\vec x\}$ is not simply connected, by $\R^n \setminus \{\vec x\}$ is. \end{proof}
 
 
 
