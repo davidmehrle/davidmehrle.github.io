@@ -49,11 +49,7 @@
 \newpage 
 
 
-{\pagestyle{plain}
-\listoflectures
-\cleardoublepage}
 
-\lecture{00}{24 August 2026}
 \chapter*{What is topology?}
 
 At its core, topology is the study of continuity, not only continuity of functions, but also continuous deformations of spaces, shapes, and surfaces. The popular conception of topology (M\"obius strips, coffee cups = donuts, knots, etc.), however, fails to see what Kyle Ormsby calls the ``\ldots stunning breadth and extreme utility of topology in contemporary mathematics." \cite[Week 1 Lecture Notes]{ormsby}. Here is a woefully incomplete list of places in mathematics and other fields of science where topology arises: 
@@ -80,7 +76,7 @@ The breadth of applications here implies that topology is a very abstract subjec
 
 \chapter{Topological Spaces and Continuous Functions}
 
-\lecture{01}{26 August 2026}
+
 \section{Metric Spaces} 
 
 The first principle above is properties over construction. With that in mind, our first task is to extract the properties of continuity that we learned from analysis and determine which properties determine them. We did this a little bit with the property of distance on the worksheet. 
@@ -164,7 +160,7 @@ We saw some examples of this on the worksheet.
 	Every subset of $\R^2$ is open for the discrete metric, because the open balls of radius $1$ are just points! 
 \end{example}
 
-\lecture{02}{28 August 2026}
+
 \section{Bases for a Topology} 
 
 A topology on a set $X$ is the collection of open sets on $X$ (these must follow some rules, which we'll get to soon). For metric spaces, we can define the open sets by those sets $U$ such that around each point $x \in U$, there is an open ball $B_\varepsilon(x)$ completely contained in $U$. This suggests that the important thing in the topology is not just the open sets, but the open balls in particular. The notion of a basis generalizes the collection of open balls, without any reference to distances. 
@@ -277,7 +273,7 @@ With the notion of a topological basis, we have axiomatized the idea of open bal
 \end{example}
 
 
-\lecture{03}{31 August 2026}
+
 \section{Topologies}
 
 Knowing what we know about the open sets in $X$ with respect to a basis $\beta$, we can axiomatize the open sets. 
@@ -369,7 +365,7 @@ Frequently in the previous few sections, we made use of open balls around a poin
 \end{definition}
 
 %%% Closed sets
-\lecture{04}{02 September 2026}
+
 \section{Closed Sets}
 
 Another important idea in topology is the notion of a closed set. 
@@ -471,7 +467,7 @@ This is an example of a topology in which there are many sets that are both open
 \end{proof}
 
 
-\lecture{05}{04 September 2026}
+
 \section{Continuous Functions}
 
 Topology appears whenever we have a notion of closeness, whether we define it via a metric or a topological basis or a topology. 
@@ -534,7 +530,7 @@ Let's see how this definition of continuity matches up with the definition of co
 	\end{itemize}
 \end{example}
 
-\lecture{06}{9 September 2026}
+
 \subsection{Building Continuous Functions}
 
 How can you go about building continuous functions from one space to another? There are a couple of standard techniques. 
@@ -614,7 +610,7 @@ Hence, $h^{-1}(C)$ is the union of two closed sets, and therefore closed. So $h$
 	is defined by two functions $f \colon (-\infty, 0] \to \R$, $f(x) = 2x$ and $g \colon [0,\infty) \to \R$, $g(x) = x/2$ on two closed sets $A = (-\infty,0]$ and $B = [0,\infty)$. The functions $f$ and $g$ agree on $A \cap B = \{0\}$. The pasting theorem guarantees that $h$ is continuous. 
 \end{example}
 
-\lecture{07}{11 September 2026}
+
 \subsection{Homeomorphisms}
 
 \begin{definition}
@@ -728,7 +724,7 @@ In other words, a topological property is a property that is \emph{homeomorphism
 
 
 
-\lecture{08}{14 September 2026}
+
 \section{Comparing Topologies}
 
 This is a good time to bring up some vocabulary that comes up when comparing topologies on the same set. 
@@ -862,7 +858,7 @@ We can combine the previous two propositions into the following.
 
 
 
-\lecture{09}{21 September 2026}
+
 \section{Categories}
 
 Category theory was introduced by Samuel Eilenberg and Saunders Mac Lane in the mid 1900s to put their work on algebraic topology on solid ground. Although it was originally motivated by topological considerations, category theory has become an incredibly useful tool in many areas of mathematics. 
@@ -995,7 +991,7 @@ which says that we can paste together commutative diagrams to get commutative qu
 \]
 
 
-\lecture{10}{23 September 2026}
+
 \subsection{Isomorphisms}
 
 \begin{definition}
@@ -1199,7 +1195,7 @@ must be open in $X \times Y$ as well. Since the universal property of a product 
 %
 %Given a topological space $X$ and a subset $A \subseteq X$, the subspace topology on $A$ has open sets of the form $A \cap U$ when $U \subseteq X$ is open. 
 
-\lecture{11}{25 September 2026}
+
 \subsection{Quotient Topology}
 
 Quotients are ubiquitous in mathematics. You may be familiar with the example of modular arithmetic, which studies not $\Z$, but the quotient $\Z / n\Z$. To form this quotient, we identify two integers $x, y \in \Z$ if and only if $x - y = n$.  
@@ -1296,7 +1292,7 @@ Given a set $X$ with an equivalence relation $\sim$, we can now construct the se
 	In this example, $\Z /\!\!\sim$ is $\Z/n\Z$. 
 \end{example}
 
-\lecture{12}{28 September 2026}
+
 \begin{example}
 	Define an equivalence relation on $\R$ by $x \sim y$ if and only if $x - y \in \Z$. We write the quotient of $\R$ by this equivalence relation as $\R /\Z$. There is one equivalence class for each real number in $[0,1)$, and the class of $0$ is the same as the class of $1$. So as a set, this is equivalent to a unit circle $S^1$. We'll see a topology on this shortly. 
 \end{example}
@@ -1355,7 +1351,7 @@ How do we put a topology on any of these examples? We will have to construct quo
 	It is also not true that a quotient map must be an open map. 
 \end{remark}
 
-\lecture{13}{30 September 2026}
+
 \subsection{Gluing} 
 
 With the quotient topology, we've learned how to build new topological spaces by identifying parts of them together. But what if we have two different topological spaces, and we want to stick one to another? That's where gluing comes in. The category-theory word for this construction is a pushout. 
@@ -1507,7 +1503,7 @@ We can also give this a topology.
 \end{example}
 
 
-\lecture{14}{2 October 2026}
+
 \section{Hausdorff Spaces/Separating Points}
 
 Thus far, we've thought mostly about building spaces from ones that we already know. But this can lead to some pretty wacky and hard-to-understand pictures (imagine doing this in 4D, or 5D, or \ldots). How do we know if two constructions produce homeomorphic spaces? 
@@ -1586,7 +1582,7 @@ This last example shows that the Hausdorff property is not preserved by taking p
 
 \chapter{The stuff that's on test 3}
 
-\lecture{15}{5 October 2026}
+
 \section{Compact Spaces}
 
 We continue our study of topological properties with the notion of compact spaces. In analysis, you may have learned that the compact subspaces of $\R^n$ are the closed and bounded ones. Compact spaces are important because of the extreme value theorem: that a continuous function with a compact domain attains a maximum and a minimum on its domain, but not all spaces are subspaces of $\R^n$. So we need to think of another definition that we can use for a general topological space. 
@@ -1684,7 +1680,7 @@ This lemma works equally well with $[0,1]$ replaced by an arbitrary interval $[a
 	Therefore, we can apply topological induction to say that $X = [0,1]$. Since $X$ has a finite subcover, then so to $[0,1]$ has a finite subcover. Hence, $[0,1]$ is compact. 
 \end{proof}
 
-\lecture{16}{7 October 2026}
+
 \subsection{Properties of Compact Spaces}
 
 Since it's so hard to prove that spaces are compact, we investigate ways in which we can deduce compactness from knowing that some other spaces are compact. 
@@ -1743,7 +1739,7 @@ Since a homeomorphism is (among other things) a continuous surjection, we learn 
 
 It is not always true that compact subspaces are closed, but it is true if we add the Hausdorff hypothesis. 
 
-\lecture{17}{14 October 2026}
+
 \begin{theorem}
 	\label{compact subspaces of Hausdorff are closed}
 	Let $X$ be a Hausdorff space, and let $A \subseteq X$ be compact. Then $A$ is closed. 
@@ -1804,7 +1800,7 @@ Finally, we have a useful theorem about when a continuous bijection is a homeomo
 	To that end, let $K \subseteq X$ be closed. Then because $X$ is compact, $K$ is compact as well by \cref{closed subspaces of compact are compact}. Therefore, by \cref{continuous image of compact is compact}, $f(K)$ is compact. Finally, by \cref{compact subspaces of Hausdorff are closed}, $f(K)$ is closed. Hence, $f$ sends closed sets to closed sets, and therefore $f$ is a homeomorphism.
 \end{proof}
 
-\lecture{18}{16 October 2026}
+
 \subsection{Inheritance of Compactness}
 
 Whenever we have a new topological property, we should ask how it behaves with respect to the constructions from chapter 2. In particular, we wonder how this topological property behaves with respect to subspaces, quotients, products, and coproducts. (Since pushouts are built out of coproducts and quotients, this will also give us the answer for pushouts.) 
@@ -1903,7 +1899,7 @@ We have already seen in \cref{compact subsets of R^n are closed and bounded} tha
 \section{Connected Spaces}
 
 
-\lecture{19}{19 October 2026}
+
 \begin{definition}
 	Let $X$ be a topological space. 
 	\begin{enumerate}[(a)]
@@ -1981,7 +1977,7 @@ Thus far, we have not yet proved that any spaces are connected, but you can prob
 
 Let's start with subspaces. Since $\Q \subseteq \R$ is (totally) disconnected, then it can't be the case that subspaces of a connected space are connected. But we can nevertheless say something about connected subspaces of disconnected spaces. 
 
-\lecture{20}{21 October 2026}
+
 \begin{proposition}
 \label{connected subspaces are in one component}
 	Let $X$ be a topological space with a separation $X = A \cup B$. Let $Y \subseteq X$ be a connected subspace. Then $Y \subseteq A$ or $Y \subseteq B$. 
@@ -2108,7 +2104,7 @@ Let $X$ be a topological space. Define an equivalence relation $\sim$ on $X$ by 
 	A space $X$ is connected if and only if $X$ has only one connected component. 
 \end{remark}
 
-\lecture{21}{23 October 2026}
+
 \section{Path Connectedness}
 
 Thus far we have yet to prove that anything is actually connected. In general, proving that things are connected is tough, whereas proving that things are not connected is more straightforward. Instead of directly proving that anything is connected, we introduce a new topological property: path-connectedness. We will show that path-connectedness implies connectedness, and therefore deduce that many spaces are connected. 
@@ -2193,7 +2189,7 @@ While we're here, we can also show that products of path-connected spaces are pa
 
 Finally, we have an example of a space which is connected but not path-connected. Yuck. 
 
-\lecture{22}{26 October 2026}
+
 \begin{example}[The ``Topologist's Sine Curve", {\cite[Pages 62-63]{armstrong}}]
 	Let $X \subseteq \R^2$ be the subspace of $\R^2$ defined by the union of 
 	\[
@@ -3104,7 +3100,7 @@ Another way to say this theorem is to say that $\pi_1$ preserves products. Indee
 
 \begin{proof}
 	We use the lemma from the homework that if $X \cong Y$, then $X \setminus\{x\} \cong Y \setminus\{f(x)\}$. 
-	We did the case $n = 1$ on the homework. $\R \setminus\{x\}$ is not connected, but $\R^2 \setminus\{\vec x\}$ is. For $n > 2$, $\R^2 \setminus \{\vec x\}$ is not simply connected, by $\R^n \setminus \{\vec x\}$ is. \end{proof}
+	We did the case $n = 1$ on the homework. $\R \setminus\{x\}$ is not connected, but $\R^2 \setminus\{\vec x\}$ is. For $n > 2$, $\R^2 \setminus \{\vec x\}$ is not simply connected, but $\R^n \setminus \{\vec x\}$ is. \end{proof}
 
 
 
